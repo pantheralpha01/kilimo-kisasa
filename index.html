@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kilimo Kisasa | Smart Farming for a Changing Climate</title>
+  <meta
+    name="description"
+    content="Kilimo Kisasa helps African smallholder farmers diagnose crop diseases with AI, access localized weather forecasts, and collaborate in an interactive farming community."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --primary: #16a34a;
+      --primary-dark: #0f7a37;
+      --primary-soft: #dcfce7;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: rgba(15, 23, 42, 0.08);
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+      --radius: 24px;
+      --container: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(22, 163, 74, 0.12), transparent 32%),
+        linear-gradient(180deg, #f7fbf7 0%, #ffffff 28%, #f8fafc 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--container));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      backdrop-filter: blur(12px);
+    }
+
+    .section-title {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .section-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.84);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 0;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: white;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.25);
+    }
+
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      gap: 0.4rem;
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 1rem;
+      right: 1rem;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links.show {
+      display: flex;
+    }
+
+    .nav-links a {
+      padding: 0.8rem 0.9rem;
+      border-radius: 14px;
+      color: var(--muted);
+      font-weight: 600;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      outline: none;
+    }
+
+    .menu-toggle {
+      border: 0;
+      background: white;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 48px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      margin: 1rem 0;
+      font-size: clamp(2.4rem, 8vw, 5rem);
+      line-height: 0.98;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      min-height: 54px;
+      padding: 0.95rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--primary), #22c55e);
+      box-shadow: 0 18px 36px rgba(22, 163, 74, 0.24);
+    }
+
+    .btn-secondary {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.84);
+      border-color: rgba(15, 23, 42, 0.08);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.07);
+    }
+
+    .hero-card {
+      padding: 1.2rem;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .dashboard {
+      padding: 1rem;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #10331c, #184b27);
+      color: white;
+      overflow: hidden;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .metric {
+      padding: 1rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .metric span,
+    .dashboard p {
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .features-grid,
+    .preview-grid,
+    .steps-grid,
+    .impact-grid,
+    .team-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .card,
+    .impact-card,
+    .step-card,
+    .team-card,
+    .cta-panel,
+    .about-panel {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card,
+    .impact-card,
+    .step-card,
+    .team-card {
+      padding: 1.4rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover,
+    .impact-card:hover,
+    .step-card:hover,
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12);
+    }
+
+    .icon-wrap {
+      width: 54px;
+      height: 54px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 16px;
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+      background: linear-gradient(180deg, #dcfce7, #f0fdf4);
+    }
+
+    .card h3,
+    .step-card h3,
+    .team-card h3 {
+      margin: 0 0 0.7rem;
+      font-size: 1.15rem;
+    }
+
+    .card p,
+    .step-card p,
+    .team-card p,
+    .impact-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .about-panel {
+      display: grid;
+      gap: 1.2rem;
+      margin-top: 2rem;
+      padding: 1.4rem;
+    }
+
+    .about-highlight {
+      padding: 1.15rem;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #f0fdf4, #ffffff);
+      border: 1px solid rgba(22, 163, 74, 0.12);
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      margin-bottom: 1rem;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .impact-card strong {
+      display: block;
+      margin-bottom: 0.55rem;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .preview-card {
+      padding: 1rem;
+    }
+
+    .preview-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: linear-gradient(180deg, #eff6ff, #f8fafc);
+      box-shadow: 0 22px 44px rgba(15, 23, 42, 0.1);
+    }
+
+    .preview-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .preview-copy {
+      padding: 1rem 0.4rem 0.2rem;
+    }
+
+    .preview-copy h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.15rem;
+    }
+
+    .preview-copy p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .developer-role {
+      display: inline-block;
+      margin-bottom: 0.85rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .team-card a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 1rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .cta-panel {
+      padding: 1.8rem;
+      text-align: center;
+      background: linear-gradient(180deg, #0f7a37, #16a34a);
+      color: white;
+    }
+
+    .cta-panel p {
+      max-width: 680px;
+      margin: 1rem auto 1.6rem;
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.8;
+    }
+
+    .footer {
+      padding: 1.5rem 0 2.4rem;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 700px) {
+      .hero-actions {
+        flex-direction: row;
+      }
+
+      .features-grid,
+      .preview-grid,
+      .impact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .about-panel {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .section {
+        padding: 96px 0;
+      }
+
+      .hero {
+        padding: 64px 0 96px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 3rem;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .impact-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-links {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+      }
+
+      .nav-links a {
+        padding: 0.55rem 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Kilimo Kisasa home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span>Kilimo Kisasa</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7H20" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M4 12H20" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M4 17H20" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#preview">App Preview</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#impact">Impact</a>
+        <a href="#team">Founders</a>
+        <a href="#contact">Join Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Agriculture powered by AI</span>
+          <h1>Kilimo Kisasa</h1>
+          <p style="font-size:1.3rem;font-weight:700;color:#14532d;margin-bottom:0.8rem;">Smart Farming for a Changing Climate</p>
+          <p>
+            AI-powered crop diagnosis, weather insights, and an interactive support space for African farmers. Kilimo Kisasa helps smallholder farmers make faster, smarter, climate-resilient decisions.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Get Started</a>
+            <a class="btn btn-secondary" href="#how-it-works">View Demo</a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal">
+          <div class="dashboard">
+            <h2 style="margin: 0 0 0.6rem; font-size: 1.9rem;">Digital assistant for African smallholder farmers</h2>
+            <p style="margin: 0;">
+              Practical insights for disease detection, weather-aware planning, and climate-smart farming.
+            </p>
+
+            <div class="metric-grid">
+              <div class="metric">
+                <strong>Step 1</strong>
+                <span>Select your crop</span>
+              </div>
+              <div class="metric">
+                <strong>Step 2</strong>
+                <span>Upload or capture leaf image</span>
+              </div>
+              <div class="metric">
+                <strong>Step 3</strong>
+                <span>Get diagnosis and recommendations</span>
+              </div>
+              <div class="metric">
+                <strong>Always Local</strong>
+                <span>Localized weather forecasts and alerts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">About Kilimo Kisasa</h2>
+          <p class="section-copy">
+            Climate change and crop diseases continue to threaten food security and income across African farming communities.
+            Kilimo Kisasa combines AI diagnosis with localized weather forecasts to deliver practical, timely advice for daily farming decisions.
+          </p>
+        </div>
+
+        <div class="about-panel reveal">
+          <div class="about-highlight">
+            <h3 style="margin-top: 0;">The problem</h3>
+            <p class="section-copy">
+              Farmers often detect diseases too late and weather shifts are increasingly unpredictable, causing preventable crop losses.
+              Many also lack a trusted space to raise urgent issues, learn from peers, and get timely guidance from experts.
+            </p>
+          </div>
+          <div class="about-highlight">
+            <h3 style="margin-top: 0;">Our focus</h3>
+            <p class="section-copy">
+              We are building mobile-first tools specifically for African smallholder farmers to improve yields, climate resilience, and access to collaborative support.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">Features</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="card reveal">
+            <div class="icon-wrap">AI</div>
+            <h3>AI Crop Disease Detection</h3>
+            <p>Upload a leaf image and get a fast diagnosis with practical treatment guidance.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-wrap">WX</div>
+            <h3>Localized Weather Forecasts</h3>
+            <p>Access farm-specific weather insights to better plan planting, spraying, and harvesting.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-wrap">CS</div>
+            <h3>Climate-Smart Farming Advice</h3>
+            <p>Receive recommendations that support sustainable practices and long-term productivity.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-wrap">FM</div>
+            <h3>Interactive Farmer Community</h3>
+            <p>Farmers can raise issues, experts can contribute guidance, and other farmers can follow ongoing discussions and shared solutions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preview">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">App Preview</h2>
+          <p class="section-copy">
+            A quick look at the Kilimo Kisasa mobile experience, from weather-aware planning to AI-guided crop support in the field.
+          </p>
+        </div>
+
+        <div class="preview-grid">
+          <article class="card preview-card reveal">
+            <div class="preview-frame">
+              <img src="images/53f42de3-cf4a-4559-b079-b5979a159940.jfif" alt="Kilimo Kisasa mobile app screen showing crop support tools and farming insights" />
+            </div>
+            <div class="preview-copy">
+              <h3>Farmer dashboard</h3>
+              <p>
+                The mobile interface keeps crop guidance, diagnosis tools, and field-ready insights close at hand for everyday decisions.
+              </p>
+            </div>
+          </article>
+
+          <article class="card preview-card reveal">
+            <div class="preview-frame">
+              <img src="images/ba4fedab-8bb3-42f0-a3df-2ca8b3cd3ddd.jfif" alt="Kilimo Kisasa app screen highlighting localized weather and smart farming guidance" />
+            </div>
+            <div class="preview-copy">
+              <h3>Weather and action view</h3>
+              <p>
+                Local forecasts and climate-smart recommendations help farmers plan spraying, planting, and harvest timing with more confidence.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">How It Works</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <div class="step-number">1</div>
+            <h3>Select crop</h3>
+            <p>Pick the crop you are growing to tailor analysis to your exact context.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-number">2</div>
+            <h3>Upload or capture leaf image</h3>
+            <p>Use your phone camera or upload a clear photo of the affected crop leaf.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-number">3</div>
+            <h3>Get diagnosis and recommendations</h3>
+            <p>Receive likely disease insights and next steps you can apply immediately.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-number">4</div>
+            <h3>Share and follow field issues</h3>
+            <p>Post farming challenges in the interactive space, get expert input, and follow conversations that help the wider farming community.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="impact">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">Impact</h2>
+        </div>
+
+        <div class="impact-grid">
+          <article class="impact-card reveal">
+            <strong>Improved yields</strong>
+            <p>Earlier detection and timely interventions support healthier harvests.</p>
+          </article>
+          <article class="impact-card reveal">
+            <strong>Reduced crop loss</strong>
+            <p>Farmers can act faster against disease spread and weather disruptions.</p>
+          </article>
+          <article class="impact-card reveal">
+            <strong>Sustainable farming</strong>
+            <p>Guidance supports long-term soil, crop, and ecosystem health.</p>
+          </article>
+          <article class="impact-card reveal">
+            <strong>Climate resilience</strong>
+            <p>Communities gain better tools to adapt to changing climate patterns.</p>
+          </article>
+          <article class="impact-card reveal">
+            <strong>Shared learning</strong>
+            <p>Farmers benefit from a visible stream of expert contributions and peer-followed solutions to real field problems.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">Founders</h2>
+          <p class="section-copy">
+            Kilimo Kisasa is being led by a founding team focused on practical technology for climate-smart agriculture.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card reveal">
+            <span class="developer-role">Founder</span>
+            <h3>Alex Kamau</h3>
+            <p>
+              Building digital experiences that make smart farming tools approachable, useful, and easy to act on for African farmers.
+            </p>
+          </article>
+
+          <article class="team-card reveal">
+            <span class="developer-role">Founder</span>
+            <h3>David Ondieki</h3>
+            <p>
+              Focused on turning agricultural data and workflow ideas into features that support better field decisions and stronger yields.
+            </p>
+          </article>
+
+          <article class="team-card reveal">
+            <span class="developer-role">Founder</span>
+            <h3>Cindy Keta</h3>
+            <p>
+              Helping shape a product experience that connects AI assistance, localized insights, and climate resilience into one mobile platform.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <h2 class="section-title">Join us in transforming agriculture in Africa</h2>
+          <p>
+            Kilimo Kisasa is building practical tools for stronger yields, lower losses, and more resilient farming systems.
+          </p>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/kilimo-kisasa-15572a406" target="_blank" rel="noreferrer">
+            Connect on LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Kilimo Kisasa. All rights reserved.</p>
+      <p>Founded by Alex Kamau, David Ondieki, and Cindy Keta.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("show");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
